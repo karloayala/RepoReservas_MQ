@@ -21,6 +21,6 @@ public class ReservaController {
     @PostMapping("/enviar")
     public ResponseEntity<String> enviar(@RequestBody ReservaCorporativaDTO reserva) {
         reservaProducer.enviarReserva(reserva);
-        return ResponseEntity.ok("Reserva enviada a la cola MQ.");
+        return ResponseEntity.ok("Reserva enviada a Artemis.");
     }
 }

@@ -1,6 +1,6 @@
 package pe.edu.ucos.demoreserva.service;
 
-import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Service;
 import pe.edu.ucos.demoreserva.dto.DetalleHabitacionDTO;
 import pe.edu.ucos.demoreserva.dto.ReservaCorporativaDTO;
@@ -8,7 +8,7 @@ import pe.edu.ucos.demoreserva.dto.ReservaCorporativaDTO;
 @Service
 public class ReservaConsumer {
 
-    @RabbitListener(queues = "${app.rabbitmq.queue}")
+    @JmsListener(destination = "${app.artemis.queue}")
     public void recibirReserva(ReservaCorporativaDTO reserva) {
         System.out.println("\n=== [CONSUMIDOR] RESERVA CORPORATIVA RECIBIDA ===");
         System.out.println("Empresa: " + reserva.getEmpresaSolicitante());

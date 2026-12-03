@@ -1,6 +1,6 @@
 package pe.edu.ucos.demoreserva.service;
 
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.jms.core.JmsTemplate;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import pe.edu.ucos.demoreserva.dto.ReservaCorporativaDTO;
@@ -8,20 +8,17 @@ import pe.edu.ucos.demoreserva.dto.ReservaCorporativaDTO;
 @Service
 public class ReservaProducer {
 
-    private final RabbitTemplate rabbitTemplate;
+    private final JmsTemplate jmsTemplate;
 
-    @Value("${app.rabbitmq.exchange}")
-    private String exchange;
+    @Value("${app.artemis.queue}")
+    private String queue;
 
-    @Value("${app.rabbitmq.routing-key}")
-    private String routingKey;
-
-    public ReservaProducer(RabbitTemplate rabbitTemplate) {
-        this.rabbitTemplate = rabbitTemplate;
+    public ReservaProducer(JmsTemplate jmsTemplate) {
+        this.jmsTemplate = jmsTemplate;
     }
 
     public void enviarReserva(ReservaCorporativaDTO reserva) {
-        rabbitTemplate.convertAndSend(exchange, routingKey, reserva);
+        jmsTemplate.convertAndSend(queue, reserva);
         System.out.println("[PRODUCTOR] Enviada reserva de: " + reserva.getEmpresaSolicitante());
     }
 }

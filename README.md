@@ -1,6 +1,6 @@
-# Reserva de Hotel Corporativa - Spring Boot & RabbitMQ
+# Reserva de Hotel Corporativa - Spring Boot & Apache Artemis
 
-Implementación individual de envío (Productor) y recepción (Consumidor) de mensajes en una cola MQ usando **Spring Boot**, **Gradle** y **RabbitMQ**.
+Implementación individual de envío (Productor) y recepción (Consumidor) de mensajes en una cola MQ usando **Spring Boot**, **Gradle** y **Apache Artemis**.
 
 ---
 
@@ -34,20 +34,20 @@ El sistema transmite un mensaje de tipo **Reserva de Hotel Corporativa**, compue
 
 ##  Pasos de Ejecución
 
-### 1. Levantar el broker RabbitMQ con Docker
-Abre una terminal y ejecuta el siguiente comando para iniciar RabbitMQ con su interfaz web de administración:
+### 1. Levantar el broker Apache Artemis con Docker
+Abre una terminal y ejecuta uno de los siguientes comandos para iniciar Artemis:
 
 ```bash
-docker run -d --name rabbitmq-mq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
-podman run -d --name rabbitmq-mq -p 5672:5672 -p 15672:15672 docker.io/library/rabbitmq:3-management
+docker run -d --name artemis-mq -e ARTEMIS_USER=artemis -e ARTEMIS_PASSWORD=artemis -p 61616:61616 -p 8161:8161 apache/activemq-artemis:latest-alpine
+podman run -d --name artemis-mq -e ARTEMIS_USER=artemis -e ARTEMIS_PASSWORD=artemis -p 61616:61616 -p 8161:8161 docker.io/apache/activemq-artemis:latest-alpine
 ```
 
-* **Puerto AMQP (Spring Boot):** `5672`
-* **Panel Web de Administración:** [http://localhost:15672](http://localhost:15672)
-  * **Usuario:** `guest`
-  * **Contraseña:** `guest`
+* **Puerto JMS/TCP (Spring Boot):** `61616`
+* **Consola web de administración:** [http://localhost:8161](http://localhost:8161)
+  * **Usuario:** `artemis`
+  * **Contraseña:** `artemis`
 
-*(Si ya creaste el contenedor anteriormente y está detenido, solo ejecútalo con `docker start rabbitmq-mq` o `podman start rabbitmq-mq`).*
+*(Si ya creaste el contenedor anteriormente y está detenido, solo ejecútalo con `docker start artemis-mq` o `podman start artemis-mq`).*
 
 ---
 
@@ -66,7 +66,7 @@ Desde la raíz del proyecto en la terminal de Visual Studio Code:
 
 También puedes abrir la clase `DemoreservaApplication.java` en Visual Studio Code y presionar el botón **Run**.
 
-Espera a que la consola indique que la aplicación inició en el puerto `8080` y se conectó correctamente a RabbitMQ.
+Espera a que la consola indique que la aplicación inició en el puerto `8080` y se conectó correctamente a Artemis.
 
 ---
 
